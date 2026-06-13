@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghid JavaScript pentru pagini web · clasa a IX-a</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF8F1;
+    --card:#FFFFFF;
+    --ink:#15152B;
+    --ink-soft:#55556F;
+    --coral:#FF5470;
+    --coral-dark:#E63E5C;
+    --js:#F7DF1E;
+    --teal:#0FA38C;
+    --lilac:#6C5CE7;
+    --line:#EAE3D6;
+    --code-bg:#1E1E32;
+    --code-ink:#F4F1FF;
+    --radius:16px;
+    --shadow:0 2px 0 var(--line), 0 14px 30px -18px rgba(21,21,43,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Nunito",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Fredoka",sans-serif;line-height:1.15;margin:0}
+  a{color:var(--coral-dark)}
+  code{font-family:"JetBrains Mono",monospace}
+
+  /* ---------- Layout ---------- */
+  .shell{max-width:1180px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:240px 1fr;gap:42px}
+  nav.toc{position:sticky;top:24px;align-self:start;height:max-content;padding-top:34px}
+  .toc h4{font-family:"Fredoka";font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px 4px}
+  .toc ol{list-style:none;margin:0;padding:0;counter-reset:t}
+  .toc a{display:flex;gap:10px;align-items:baseline;text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:.92rem;padding:7px 10px;border-radius:10px;transition:.15s}
+  .toc a::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:"JetBrains Mono";font-size:.72rem;color:var(--coral);font-weight:700}
+  .toc a:hover{background:#fff;color:var(--ink)}
+  .toc a.activ{background:var(--ink);color:#fff}
+  .toc a.activ::before{color:var(--js)}
+  main{padding:34px 0 90px;min-width:0}
+
+  /* mobile cuprins */
+  .cuprins-mobil{display:none}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:56px 0 26px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--js);color:#15152B;font-family:"JetBrains Mono";font-weight:700;font-size:.72rem;letter-spacing:.05em;padding:6px 12px;border-radius:999px;border:2px solid var(--ink)}
+  header.hero h1{font-size:clamp(2.1rem,5vw,3.4rem);margin:18px 0 0;font-weight:700;letter-spacing:-.01em}
+  header.hero h1 .liv{color:var(--coral)}
+  header.hero p.sub{font-size:1.12rem;color:var(--ink-soft);max-width:46ch;margin:14px 0 0}
+
+  .console{margin-top:30px;background:var(--code-bg);border-radius:var(--radius);border:2px solid var(--ink);box-shadow:var(--shadow);overflow:hidden;max-width:560px}
+  .console .bar{display:flex;gap:7px;padding:12px 14px;background:#2A2A45;border-bottom:1px solid #3a3a58}
+  .console .bar i{width:12px;height:12px;border-radius:50%;display:block}
+  .dot-r{background:#FF5F57}.dot-y{background:#FEBC2E}.dot-g{background:#28C840}
+  .console pre{margin:0;padding:20px 22px;font-family:"JetBrains Mono";font-size:.92rem;color:var(--code-ink);min-height:96px}
+  .console .ln{color:var(--teal)}
+  .cursor{display:inline-block;width:9px;height:1.05em;background:var(--js);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .start-btn{display:inline-flex;align-items:center;gap:8px;margin-top:26px;background:var(--coral);color:#fff;font-family:"Fredoka";font-weight:600;font-size:1.02rem;text-decoration:none;border:2px solid var(--ink);padding:12px 22px;border-radius:999px;box-shadow:0 4px 0 var(--ink);transition:.12s}
+  .start-btn:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+
+  /* ---------- Sections ---------- */
+  section{scroll-margin-top:24px;padding:40px 0;border-top:2px dashed var(--line)}
+  section .num{font-family:"JetBrains Mono";font-weight:700;color:var(--coral);font-size:.9rem}
+  section h2{font-size:clamp(1.5rem,3.2vw,2rem);margin:6px 0 16px;font-weight:600}
+  section p{margin:0 0 14px}
+  .lead{font-size:1.06rem}
+  strong{color:var(--ink)}
+  .tag{font-family:"JetBrains Mono";background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:.82em;color:var(--lilac);font-weight:500;white-space:nowrap}
+
+  ul.curat{margin:6px 0 16px;padding-left:0;list-style:none}
+  ul.curat li{position:relative;padding-left:26px;margin:8px 0}
+  ul.curat li::before{content:"▸";position:absolute;left:4px;color:var(--coral);font-weight:700}
+
+  /* analogy / trio cards */
+  .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+  .trio .c{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px;box-shadow:0 4px 0 var(--line)}
+  .trio .c .ic{font-size:1.6rem}
+  .trio .c b{display:block;font-family:"Fredoka";margin:6px 0 2px}
+  .trio .c span{font-size:.9rem;color:var(--ink-soft)}
+
+  /* callouts */
+  .box{border-radius:14px;padding:16px 18px;margin:18px 0;border:2px solid var(--ink)}
+  .box .h{font-family:"Fredoka";font-weight:600;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .box.retine{background:#FFFBE6;border-color:#D9C400}
+  .box.atentie{background:#FFEEF1;border-color:var(--coral)}
+  .box.incearca{background:#E9F8F4;border-color:var(--teal)}
+  .box p:last-child{margin-bottom:0}
+
+  /* exerciții cu rezolvare ascunsă */
+  .exercitiu{margin:22px 0 4px;background:#F3F0FF;border:2px solid var(--lilac);border-radius:14px;padding:16px 18px}
+  .exercitiu .ex-h{font-family:"Fredoka";font-weight:600;color:var(--lilac);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .exercitiu p{margin:0 0 12px}
+  .exercitiu p:last-of-type{margin-bottom:14px}
+  .rezolvare{border-top:1px dashed #C9BEF5;padding-top:12px}
+  .rezolvare summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-family:"Fredoka";font-weight:600;font-size:.92rem;color:#fff;background:var(--lilac);border:2px solid var(--ink);border-radius:999px;padding:7px 16px;width:max-content;box-shadow:0 3px 0 var(--ink);transition:.12s}
+  .rezolvare summary::-webkit-details-marker{display:none}
+  .rezolvare summary:hover{filter:brightness(1.05)}
+  .rezolvare summary .chev{transition:transform .2s}
+  .rezolvare[open] summary{box-shadow:0 1px 0 var(--ink);transform:translateY(2px)}
+  .rezolvare[open] summary .chev{transform:rotate(90deg)}
+  .rezolvare summary span.lbl-inchis{display:inline}
+  .rezolvare[open] summary span.lbl-inchis{display:none}
+  .rezolvare summary span.lbl-deschis{display:none}
+  .rezolvare[open] summary span.lbl-deschis{display:inline}
+  .rezolvare .sol{margin-top:14px}
+  .rezolvare .sol p{margin:0 0 10px;font-size:.96rem;color:var(--ink-soft)}
+  .rezolvare pre{margin:0;background:var(--code-bg);color:var(--code-ink);font-family:"JetBrains Mono";font-size:.86rem;line-height:1.6;padding:14px 16px;border-radius:10px;border:2px solid var(--ink);overflow-x:auto;tab-size:2}
+
+  /* ---------- Runnable code ---------- */
+  .cod-rulabil{margin:20px 0;border:2px solid var(--ink);border-radius:var(--radius);overflow:hidden;background:var(--code-bg);box-shadow:var(--shadow)}
+  .cod-rulabil .ttl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#2A2A45;border-bottom:1px solid #3a3a58}
+  .cod-rulabil .ttl span{font-family:"JetBrains Mono";font-size:.78rem;color:#B9B6D8;letter-spacing:.03em}
+  .cod-rulabil .actiuni{display:flex;gap:8px}
+  .cod-rulabil button{font-family:"Fredoka";font-weight:600;border:none;border-radius:8px;padding:6px 14px;cursor:pointer;font-size:.85rem;transition:.12s}
+  .btn-run{background:var(--js);color:#15152B}
+  .btn-run:hover{filter:brightness(1.06)}
+  .btn-reset{background:transparent;color:#B9B6D8;border:1px solid #4a4a68 !important}
+  .btn-reset:hover{color:#fff}
+  .cod-rulabil textarea{width:100%;border:none;resize:vertical;background:var(--code-bg);color:var(--code-ink);font-family:"JetBrains Mono";font-size:.9rem;line-height:1.6;padding:16px 18px;display:block;tab-size:2;outline:none}
+  .iesire-wrap{background:#15152B;border-top:1px solid #3a3a58}
+  .iesire-wrap .lbl{font-family:"JetBrains Mono";font-size:.7rem;color:#7d7aa3;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px 0}
+  .iesire{margin:0;padding:4px 18px 16px;font-family:"JetBrains Mono";font-size:.9rem;color:var(--teal);white-space:pre-wrap;word-break:break-word;min-height:1.4em}
+  .iesire.eroare{color:#FF7A8A}
+  .cod-rulabil iframe{width:100%;border:none;background:#fff;min-height:130px;display:block}
+
+  /* cheat sheet */
+  .sheet{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+  .sheet .cell{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:0 4px 0 var(--line)}
+  .sheet .cell b{font-family:"Fredoka";color:var(--lilac)}
+  .sheet .cell pre{margin:8px 0 0;background:var(--code-bg);color:var(--code-ink);font-family:"JetBrains Mono";font-size:.82rem;padding:10px 12px;border-radius:8px;overflow-x:auto}
+
+  footer{border-top:2px dashed var(--line);padding:30px 0;color:var(--ink-soft);font-size:.92rem}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:920px){
+    .shell{grid-template-columns:1fr;gap:0}
+    nav.toc{display:none}
+    main{padding-top:10px}
+    .cuprins-mobil{display:block;margin:18px 0 4px}
+    .cuprins-mobil summary{cursor:pointer;font-family:"Fredoka";font-weight:600;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;list-style:none}
+    .cuprins-mobil summary::-webkit-details-marker{display:none}
+    .cuprins-mobil ol{list-style:none;margin:8px 0 0;padding:8px;background:#fff;border:2px solid var(--ink);border-radius:12px;counter-reset:m}
+    .cuprins-mobil a{display:block;text-decoration:none;color:var(--ink);font-weight:600;padding:8px 10px}
+    .cuprins-mobil a::before{counter-increment:m;content:counter(m,decimal-leading-zero) ".  ";color:var(--coral);font-family:"JetBrains Mono";font-size:.8rem}
+    .trio,.sheet{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;scroll-behavior:auto !important;transition:none !important}
+  }
+  :focus-visible{outline:3px solid var(--lilac);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== NAV ===== -->
+  <nav class="toc" aria-label="Cuprins">
+    <h4>Cuprins</h4>
+    <ol>
+      <li><a href="#ce-este">Ce este JavaScript</a></li>
+      <li><a href="#adaugare">Cum îl adaugi în pagină</a></li>
+      <li><a href="#primul">Primul tău cod</a></li>
+      <li><a href="#variabile">Variabile și date</a></li>
+      <li><a href="#operatori">Operatori</a></li>
+      <li><a href="#comunici">Comunici cu utilizatorul</a></li>
+      <li><a href="#decizii">Decizii (if / else)</a></li>
+      <li><a href="#bucle">Repetiții (bucle)</a></li>
+      <li><a href="#functii">Funcții</a></li>
+      <li><a href="#dom">Schimbi pagina (DOM)</a></li>
+      <li><a href="#evenimente">Evenimente</a></li>
+      <li><a href="#proiect">Mini-proiect</a></li>
+      <li><a href="#greseli">Greșeli &amp; sfaturi</a></li>
+      <li><a href="#recap">Recapitulare</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <header class="hero">
+      <span class="eyebrow">⚡ TIC · clasa a IX-a</span>
+      <h1>JavaScript: fă pagina <span class="liv">să prindă viață</span></h1>
+      <p class="sub">Un ghid pe înțelesul tău. Citești puțin, apoi apeși <strong>Rulează</strong> și vezi imediat ce face codul. Poți chiar să-l modifici!</p>
+
+      <div class="console" aria-hidden="true">
+        <div class="bar"><i class="dot-r"></i><i class="dot-y"></i><i class="dot-g"></i></div>
+        <pre><span class="ln">&gt;</span> <span id="typed"></span><span class="cursor"></span></pre>
+      </div>
+
+      <a class="start-btn" href="#ce-este">Începem! &nbsp;↓</a>
+    </header>
+
+    <!-- mobile cuprins -->
+    <details class="cuprins-mobil">
+      <summary>📑 Cuprins — apasă pentru a vedea lecțiile</summary>
+      <ol>
+        <li><a href="#ce-este">Ce este JavaScript</a></li>
+        <li><a href="#adaugare">Cum îl adaugi în pagină</a></li>
+        <li><a href="#primul">Primul tău cod</a></li>
+        <li><a href="#variabile">Variabile și date</a></li>
+        <li><a href="#operatori">Operatori</a></li>
+        <li><a href="#comunici">Comunici cu utilizatorul</a></li>
+        <li><a href="#decizii">Decizii (if / else)</a></li>
+        <li><a href="#bucle">Repetiții (bucle)</a></li>
+        <li><a href="#functii">Funcții</a></li>
+        <li><a href="#dom">Schimbi pagina (DOM)</a></li>
+        <li><a href="#evenimente">Evenimente</a></li>
+        <li><a href="#proiect">Mini-proiect</a></li>
+        <li><a href="#greseli">Greșeli &amp; sfaturi</a></li>
+        <li><a href="#recap">Recapitulare</a></li>
+      </ol>
+    </details>
+
+    <!-- ===== 1 ===== -->
+    <section id="ce-este">
+      <span class="num">01</span>
+      <h2>Ce este JavaScript?</h2>
+      <p class="lead">O pagină web e construită din trei „ingrediente”. Gândește-te la o ființă:</p>
+      <div class="trio">
+        <div class="c"><div class="ic">🦴</div><b>HTML</b><span>scheletul — textul, butoanele, imaginile</span></div>
+        <div class="c"><div class="ic">👕</div><b>CSS</b><span>hainele — culori, mărimi, aranjarea în pagină</span></div>
+        <div class="c"><div class="ic">🧠</div><b>JavaScript</b><span>creierul — face pagina să reacționeze și să se miște</span></div>
+      </div>
+      <p><strong>JavaScript</strong> este un limbaj de programare care rulează direct în browser (Chrome, Firefox, Edge…). El îți dă putere să faci lucruri precum: să afișezi un mesaj când cineva apasă un buton, să verifici dacă un formular e completat corect, să faci un joc simplu sau un calculator.</p>
+      <div class="box retine"><div class="h">💡 De reținut</div><p>HTML pune lucrurile în pagină, CSS le face frumoase, iar <strong>JavaScript le face să facă ceva</strong> atunci când utilizatorul interacționează.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Ai un buton pe o pagină. Care dintre cele trei „ingrediente” (HTML, CSS, JavaScript) se ocupă de: <strong>(a)</strong> crearea butonului, <strong>(b)</strong> culoarea lui roșie, <strong>(c)</strong> afișarea unui mesaj când îl apeși?</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <p>(a) <strong>HTML</strong> creează butonul · (b) <strong>CSS</strong> îi dă culoarea roșie · (c) <strong>JavaScript</strong> decide ce se întâmplă la apăsare. Pe scurt: HTML = scheletul, CSS = hainele, JS = creierul. 🧠</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 2 ===== -->
+    <section id="adaugare">
+      <span class="num">02</span>
+      <h2>Cum adaugi JavaScript într-o pagină</h2>
+      <p>Codul JavaScript se scrie între etichetele <span class="tag">&lt;script&gt;</span> și <span class="tag">&lt;/script&gt;</span>. De obicei îl punem chiar înainte de <span class="tag">&lt;/body&gt;</span>, ca pagina să se încarce întâi.</p>
+      <div class="cod-rulabil" data-tip="pagina">
+        <div class="ttl"><span>pagina.html</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaPagina(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="9">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+  &lt;h2&gt;Salut, lume!&lt;/h2&gt;
+
+  &lt;script&gt;
+    // Tot ce e aici e JavaScript
+    document.write("Acest text a fost scris de JavaScript ✨");
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+        <div class="iesire-wrap"><div class="lbl">Pagina rezultată</div><iframe sandbox="allow-scripts allow-modals" title="rezultat"></iframe></div>
+      </div>
+      <p>Poți pune codul și într-un fișier separat, de exemplu <span class="tag">script.js</span>, și să-l legi așa: <span class="tag">&lt;script src="script.js"&gt;&lt;/script&gt;</span>. Pe paginile mari așa e mai ordonat.</p>
+      <div class="box retine"><div class="h">💡 De reținut</div><p>Liniile care încep cu <span class="tag">//</span> sunt <strong>comentarii</strong> — note pentru tine, ignorate de calculator.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Între ce două etichete se scrie codul JavaScript și unde le punem de obicei într-o pagină?</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <p>Între <span class="tag">&lt;script&gt;</span> și <span class="tag">&lt;/script&gt;</span>, de obicei chiar înainte de <span class="tag">&lt;/body&gt;</span>:</p>
+            <pre>&lt;body&gt;
+  &lt;h1&gt;Pagina mea&lt;/h1&gt;
+
+  &lt;script&gt;
+    console.log("Pagina e gata!");
+  &lt;/script&gt;
+&lt;/body&gt;</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 3 ===== -->
+    <section id="primul">
+      <span class="num">03</span>
+      <h2>Primul tău cod</h2>
+      <p>Cea mai folosită comandă când înveți este <span class="tag">console.log()</span> — afișează un mesaj în „consolă” (un caiet de ciornă al programatorului). În ghidul ăsta, rezultatul lui <span class="tag">console.log</span> apare imediat sub cod.</p>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>console.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="3">console.log("Bună! Eu sunt primul meu program.");
+console.log("2 + 3 face", 2 + 3);</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <div class="box incearca"><div class="h">✏️ Încearcă tu</div><p>Schimbă textul dintre ghilimele cu numele tău și apasă din nou <strong>Rulează</strong>.</p></div>
+      <div class="box retine"><div class="h">💡 De reținut</div><p>Pe calculatorul tău, deschizi consola reală apăsând <span class="tag">F12</span> în browser și mergi la fila <strong>Console</strong>.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Scrie codul care afișează în consolă, pe două rânduri: mai întâi <strong>Învăț JavaScript!</strong>, apoi rezultatul calculului <strong>15 × 4</strong>.</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <p>Poți copia codul în orice bloc de mai sus ca să-l rulezi:</p>
+            <pre>console.log("Învăț JavaScript!");
+console.log("15 × 4 =", 15 * 4);</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 4 ===== -->
+    <section id="variabile">
+      <span class="num">04</span>
+      <h2>Variabile și tipuri de date</h2>
+      <p>O <strong>variabilă</strong> e ca o cutie cu etichetă în care păstrezi o valoare. O creezi cu <span class="tag">let</span> (valoare care se poate schimba) sau <span class="tag">const</span> (valoare fixă).</p>
+      <ul class="curat">
+        <li><strong>Number</strong> — numere: <span class="tag">7</span>, <span class="tag">3.14</span></li>
+        <li><strong>String</strong> — text, mereu între ghilimele: <span class="tag">"Maria"</span></li>
+        <li><strong>Boolean</strong> — adevărat sau fals: <span class="tag">true</span> / <span class="tag">false</span></li>
+      </ul>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>variabile.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="7">let nume = "Andrei";       // text (String)
+let varsta = 15;           // număr (Number)
+const elev = true;         // adevărat/fals (Boolean)
+
+console.log("Mă numesc " + nume);
+console.log("Am " + varsta + " ani");
+console.log("Sunt elev:", elev);</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <div class="box retine"><div class="h">💡 De reținut</div><p>Semnul <span class="tag">+</span> între texte le <strong>lipește</strong> (se numește concatenare). Numele variabilelor sugestive (<span class="tag">varsta</span>, nu <span class="tag">x</span>) fac codul ușor de citit.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Creează două variabile: <span class="tag">oras</span> (un text) și <span class="tag">populatie</span> (un număr). Afișează apoi propoziția: <em>Orașul Brăila are 154000 de locuitori.</em></p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <pre>let oras = "Brăila";
+let populatie = 154000;
+
+console.log("Orașul " + oras + " are " + populatie + " de locuitori.");</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 5 ===== -->
+    <section id="operatori">
+      <span class="num">05</span>
+      <h2>Operatori</h2>
+      <p>Operatorii sunt simbolurile cu care faci calcule și comparații.</p>
+      <ul class="curat">
+        <li><strong>Aritmetici:</strong> <span class="tag">+</span> <span class="tag">-</span> <span class="tag">*</span> <span class="tag">/</span> <span class="tag">%</span> (restul împărțirii)</li>
+        <li><strong>De comparație:</strong> <span class="tag">===</span> (egal) <span class="tag">!==</span> (diferit) <span class="tag">&gt;</span> <span class="tag">&lt;</span> <span class="tag">&gt;=</span> <span class="tag">&lt;=</span></li>
+        <li><strong>Logici:</strong> <span class="tag">&amp;&amp;</span> (și) <span class="tag">||</span> (sau) <span class="tag">!</span> (nu)</li>
+      </ul>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>operatori.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="6">console.log("Adunare:", 8 + 5);
+console.log("Restul lui 17 / 5:", 17 % 5);
+console.log("E 10 mai mare ca 7?", 10 > 7);
+console.log("Sunt egale 4 și 4?", 4 === 4);</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <div class="box atentie"><div class="h">⚠️ Atenție</div><p>Pentru a verifica egalitatea folosim <strong>trei semne</strong> <span class="tag">===</span>. Un singur <span class="tag">=</span> înseamnă „pune valoarea în variabilă”, nu „este egal”.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Afișează rezultatul lui <strong>7 × 6</strong> și verifică dacă numărul <strong>100 este par</strong> (un număr e par dacă restul împărțirii la 2 este 0).</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <pre>console.log("7 × 6 =", 7 * 6);
+console.log("100 este par?", 100 % 2 === 0);  // true</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 6 ===== -->
+    <section id="comunici">
+      <span class="num">06</span>
+      <h2>Comunici cu utilizatorul</h2>
+      <p>Trei comenzi rapide pentru dialog:</p>
+      <ul class="curat">
+        <li><span class="tag">alert("...")</span> — afișează o fereastră cu un mesaj</li>
+        <li><span class="tag">prompt("...")</span> — întreabă ceva și primește răspunsul scris</li>
+        <li><span class="tag">console.log(...)</span> — scrie în consolă (pentru tine)</li>
+      </ul>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>dialog.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează (apare o fereastră)</button></div></div>
+        <textarea spellcheck="false" rows="5">let nume = prompt("Cum te cheamă?");
+alert("Salut, " + nume + "! 👋");
+console.log("Utilizatorul a scris:", nume);</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <div class="box atentie"><div class="h">⚠️ Atenție</div><p><span class="tag">prompt</span> îți dă mereu <strong>text</strong>. Ca să faci calcule cu el, transformă-l în număr cu <span class="tag">Number(...)</span>: <span class="tag">let a = Number(prompt("Un număr:"));</span></p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Întreabă utilizatorul câți ani are, transformă răspunsul în număr și afișează câți ani va avea peste 10 ani.</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <p>Atenție la <span class="tag">Number(...)</span> — fără el, „15” + 10 ar da textul „1510”, nu 25!</p>
+            <pre>let varsta = Number(prompt("Câți ani ai?"));
+console.log("Peste 10 ani vei avea", varsta + 10, "ani.");</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 7 ===== -->
+    <section id="decizii">
+      <span class="num">07</span>
+      <h2>Decizii: if / else</h2>
+      <p>Cu <span class="tag">if</span> calculatorul ia decizii: „<em>dacă</em> ceva e adevărat, fă asta; <em>altfel</em>, fă altceva”.</p>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>decizii.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="9">let nota = 8;
+
+if (nota >= 9) {
+  console.log("Excelent! 🌟");
+} else if (nota >= 5) {
+  console.log("Felicitări, ai promovat! ✅");
+} else {
+  console.log("Mai exersează puțin. 💪");
+}</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <div class="box incearca"><div class="h">✏️ Încearcă tu</div><p>Schimbă valoarea lui <span class="tag">nota</span> în <span class="tag">10</span>, apoi în <span class="tag">3</span>, și vezi cum se schimbă mesajul.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Pornind de la o variabilă <span class="tag">numar</span>, afișează dacă numărul este <strong>pozitiv</strong>, <strong>negativ</strong> sau <strong>zero</strong>.</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <pre>let numar = -4;
+
+if (numar &gt; 0) {
+  console.log("Număr pozitiv");
+} else if (numar &lt; 0) {
+  console.log("Număr negativ");
+} else {
+  console.log("Este zero");
+}</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 8 ===== -->
+    <section id="bucle">
+      <span class="num">08</span>
+      <h2>Repetiții (bucle)</h2>
+      <p>Când vrei să repeți ceva de mai multe ori, folosești o <strong>buclă</strong>. Cea mai cunoscută e <span class="tag">for</span>.</p>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>bucle.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="4">// numără de la 1 la 5
+for (let i = 1; i <= 5; i++) {
+  console.log("Pasul numărul " + i);
+}</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <p>Bucla <span class="tag">for</span> are trei părți: <strong>start</strong> (<span class="tag">let i = 1</span>), <strong>condiția de continuare</strong> (<span class="tag">i &lt;= 5</span>) și <strong>pasul</strong> (<span class="tag">i++</span>, adică „mărește i cu 1”).</p>
+      <div class="box atentie"><div class="h">⚠️ Atenție</div><p>Dacă uiți să mărești pe <span class="tag">i</span>, bucla nu se mai termină niciodată (buclă infinită) și pagina se blochează!</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Folosind o buclă <span class="tag">for</span>, afișează toate numerele <strong>pare</strong> de la 2 la 10.</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <p>Truc: pornim de la 2 și creștem din 2 în 2 cu <span class="tag">i += 2</span>.</p>
+            <pre>for (let i = 2; i &lt;= 10; i += 2) {
+  console.log(i);
+}
+// afișează: 2, 4, 6, 8, 10</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 9 ===== -->
+    <section id="functii">
+      <span class="num">09</span>
+      <h2>Funcții</h2>
+      <p>O <strong>funcție</strong> e o rețetă cu un nume: o scrii o dată și o folosești de câte ori vrei. Poate primi <strong>parametri</strong> (ingrediente) și poate da înapoi un rezultat cu <span class="tag">return</span>.</p>
+      <div class="cod-rulabil">
+        <div class="ttl"><span>functii.js</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaConsola(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="9">// definim rețeta o dată
+function aduna(a, b) {
+  return a + b;
+}
+
+// o folosim de câte ori vrem
+console.log("3 + 4 =", aduna(3, 4));
+console.log("10 + 25 =", aduna(10, 25));</textarea>
+        <div class="iesire-wrap"><div class="lbl">Consolă</div><pre class="iesire"></pre></div>
+      </div>
+      <div class="box retine"><div class="h">💡 De reținut</div><p>Funcțiile te scapă de repetare: scrii logica o singură dată și o „chemi” pe nume oriunde ai nevoie.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Scrie o funcție <span class="tag">patrat(n)</span> care întoarce <span class="tag">n × n</span>. Folosește-o ca să afișezi pătratul lui 6 și pătratul lui 9.</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <pre>function patrat(n) {
+  return n * n;
+}
+
+console.log("6 la pătrat =", patrat(6));  // 36
+console.log("9 la pătrat =", patrat(9));  // 81</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 10 ===== -->
+    <section id="dom">
+      <span class="num">10</span>
+      <h2>JavaScript schimbă pagina (DOM)</h2>
+      <p>Partea cea mai tare: JavaScript poate modifica chiar conținutul paginii! Întâi „prinde” un element după <span class="tag">id</span>, apoi îi schimbă textul cu <span class="tag">.textContent</span> sau culoarea cu <span class="tag">.style</span>.</p>
+      <div class="cod-rulabil" data-tip="pagina">
+        <div class="ttl"><span>dom.html</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaPagina(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="11">&lt;p id="mesaj"&gt;Textul de la început...&lt;/p&gt;
+
+&lt;script&gt;
+  // prindem paragraful după id
+  let p = document.getElementById("mesaj");
+
+  // îi schimbăm textul și culoarea
+  p.textContent = "Textul a fost schimbat de JavaScript! 🎨";
+  p.style.color = "deeppink";
+  p.style.fontWeight = "bold";
+&lt;/script&gt;</textarea>
+        <div class="iesire-wrap"><div class="lbl">Pagina rezultată</div><iframe sandbox="allow-scripts allow-modals" title="rezultat dom"></iframe></div>
+      </div>
+      <div class="box retine"><div class="h">💡 De reținut</div><p>În HTML adaugi un identificator așa: <span class="tag">&lt;p id="mesaj"&gt;</span>. În JavaScript îl găsești cu <span class="tag">document.getElementById("mesaj")</span>.</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Ai un titlu <span class="tag">&lt;h2 id="titlu"&gt;Salut&lt;/h2&gt;</span>. Scrie codul JavaScript care îi schimbă textul în <strong>Bun venit!</strong> și culoarea în albastru.</p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <p>Copiază tot în blocul de mai sus (care rulează o pagină) și apasă Rulează:</p>
+            <pre>&lt;h2 id="titlu"&gt;Salut&lt;/h2&gt;
+
+&lt;script&gt;
+  let t = document.getElementById("titlu");
+  t.textContent = "Bun venit!";
+  t.style.color = "blue";
+&lt;/script&gt;</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 11 ===== -->
+    <section id="evenimente">
+      <span class="num">11</span>
+      <h2>Evenimente</h2>
+      <p>Un <strong>eveniment</strong> e un lucru care se întâmplă în pagină: un click, o tastă apăsată, mișcarea mouse-ului. Cel mai folosit e clickul, scris ca <span class="tag">onclick</span>.</p>
+      <div class="cod-rulabil" data-tip="pagina">
+        <div class="ttl"><span>eveniment.html</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaPagina(this)">▶ Rulează</button></div></div>
+        <textarea spellcheck="false" rows="11">&lt;button onclick="apasat()"&gt;Apasă-mă!&lt;/button&gt;
+&lt;p id="rezultat"&gt;Câte click-uri? 0&lt;/p&gt;
+
+&lt;script&gt;
+  let nr = 0;
+  function apasat() {
+    nr = nr + 1;
+    document.getElementById("rezultat").textContent =
+      "Câte click-uri? " + nr;
+  }
+&lt;/script&gt;</textarea>
+        <div class="iesire-wrap"><div class="lbl">Pagina rezultată — apasă butonul!</div><iframe sandbox="allow-scripts allow-modals" title="rezultat eveniment"></iframe></div>
+      </div>
+      <div class="box incearca"><div class="h">✏️ Încearcă tu</div><p>Apasă <strong>Rulează</strong>, apoi apasă butonul din pagina rezultată de mai multe ori. Numărul crește!</p></div>
+
+      <div class="exercitiu">
+        <div class="ex-h">🎯 Exercițiu</div>
+        <p>Fă un buton care, la apăsare, schimbă textul unui paragraf în <strong>Mulțumesc că ai apăsat! 💛</strong></p>
+        <details class="rezolvare">
+          <summary><span class="chev">▸</span><span class="lbl-inchis">Vezi rezolvarea</span><span class="lbl-deschis">Ascunde rezolvarea</span></summary>
+          <div class="sol">
+            <pre>&lt;button onclick="multumeste()"&gt;Apasă aici&lt;/button&gt;
+&lt;p id="text"&gt;...&lt;/p&gt;
+
+&lt;script&gt;
+  function multumeste() {
+    document.getElementById("text").textContent =
+      "Mulțumesc că ai apăsat! 💛";
+  }
+&lt;/script&gt;</pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 12 ===== -->
+    <section id="proiect">
+      <span class="num">12</span>
+      <h2>Mini-proiect: ghicește numărul</h2>
+      <p>Acum legăm tot ce am învățat — variabile, <span class="tag">if</span>, funcții, DOM și evenimente — într-un joculeț complet. Calculatorul „se gândește” la un număr de la 1 la 10, iar tu îl ghicești.</p>
+      <div class="cod-rulabil" data-tip="pagina">
+        <div class="ttl"><span>joc.html</span><div class="actiuni"><button class="btn-reset" onclick="reseteaza(this)">↺ Resetează</button><button class="btn-run" onclick="ruleazaPagina(this)">▶ Rulează jocul</button></div></div>
+        <textarea spellcheck="false" rows="20">&lt;p&gt;Ghicește numărul (1–10):&lt;/p&gt;
+&lt;input id="raspuns" type="number" min="1" max="10"&gt;
+&lt;button onclick="verifica()"&gt;Ghicesc!&lt;/button&gt;
+&lt;p id="mesaj"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  // numărul secret, ales o singură dată
+  const secret = Math.floor(Math.random() * 10) + 1;
+
+  function verifica() {
+    let ghicit = Number(document.getElementById("raspuns").value);
+    let mesaj = document.getElementById("mesaj");
+
+    if (ghicit === secret) {
+      mesaj.textContent = "🎉 Bravo! Era " + secret + "!";
+      mesaj.style.color = "green";
+    } else if (ghicit &lt; secret) {
+      mesaj.textContent = "🔼 Prea mic, încearcă mai mare.";
+      mesaj.style.color = "orange";
+    } else {
+      mesaj.textContent = "🔽 Prea mare, încearcă mai mic.";
+      mesaj.style.color = "orange";
+    }
+  }
+&lt;/script&gt;</textarea>
+        <div class="iesire-wrap"><div class="lbl">Joacă aici 👇</div><iframe sandbox="allow-scripts allow-modals" title="joc"></iframe></div>
+      </div>
+      <div class="box incearca"><div class="h">✏️ Provocare</div><p>Adaugă un contor care numără din câte încercări ai ghicit. Indiciu: o variabilă <span class="tag">let incercari = 0;</span> și <span class="tag">incercari++</span> în funcție.</p></div>
+    </section>
+
+    <!-- ===== 13 ===== -->
+    <section id="greseli">
+      <span class="num">13</span>
+      <h2>Greșeli frecvente &amp; sfaturi</h2>
+      <ul class="curat">
+        <li>Ai uitat <strong>ghilimelele</strong> la text: <span class="tag">"Salut"</span>, nu <span class="tag">Salut</span>.</li>
+        <li>Ai scris <span class="tag">=</span> când voiai să compari — folosește <span class="tag">===</span>.</li>
+        <li>JavaScript ține cont de <strong>literele mari și mici</strong>: <span class="tag">Nume</span> ≠ <span class="tag">nume</span>.</li>
+        <li>Ai uitat o <strong>acoladă</strong> <span class="tag">}</span> sau o <strong>paranteză</strong>. Verifică să fie pereche.</li>
+        <li>Codul nu merge? Apasă <span class="tag">F12</span> → <strong>Console</strong>: browserul îți spune linia cu greșeala.</li>
+      </ul>
+      <div class="box retine"><div class="h">💡 Cel mai bun sfat</div><p>Scrie puțin, rulează, vezi rezultatul, apoi mai adaugă. <strong>Greșelile sunt normale</strong> — chiar și programatorii experimentați le fac zilnic.</p></div>
+    </section>
+
+    <!-- ===== 14 ===== -->
+    <section id="recap">
+      <span class="num">14</span>
+      <h2>Recapitulare rapidă</h2>
+      <p>Fișa ta de buzunar cu tot ce trebuie să știi:</p>
+      <div class="sheet">
+        <div class="cell"><b>Afișare</b><pre>console.log("text");
+alert("fereastră");</pre></div>
+        <div class="cell"><b>Variabile</b><pre>let x = 5;
+const nume = "Ana";</pre></div>
+        <div class="cell"><b>Decizie</b><pre>if (x &gt; 0) {
+  // ...
+} else {
+  // ...
+}</pre></div>
+        <div class="cell"><b>Buclă</b><pre>for (let i = 0; i &lt; 5; i++) {
+  // se repetă
+}</pre></div>
+        <div class="cell"><b>Funcție</b><pre>function salut(n) {
+  return "Bună " + n;
+}</pre></div>
+        <div class="cell"><b>Schimbi pagina</b><pre>document
+ .getElementById("id")
+ .textContent = "nou";</pre></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Ghid JavaScript · clasa a IX-a · realizat pentru elevi. Apasă butoanele <strong>▶ Rulează</strong> oricând vrei să experimentezi — nu strici nimic, e tot pe ecranul tău. 🚀</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+  /* ---- Animație titlu consolă din hero ---- */
+  (function(){
+    var mesaj = "Salut! Eu sunt JavaScript. Hai să programăm! 🚀";
+    var el = document.getElementById("typed");
+    if(!el) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      el.textContent = mesaj; return;
+    }
+    var i = 0;
+    (function scrie(){
+      if(i <= mesaj.length){ el.textContent = mesaj.slice(0,i); i++; setTimeout(scrie, 55); }
+    })();
+  })();
+
+  /* ---- Salvăm codul original pentru butonul Resetează ---- */
+  document.querySelectorAll(".cod-rulabil textarea").forEach(function(t){
+    t.dataset.original = t.value;
+  });
+  function reseteaza(btn){
+    var t = btn.closest(".cod-rulabil").querySelector("textarea");
+    t.value = t.dataset.original;
+  }
+
+  /* ---- Formatare valori pentru consolă ---- */
+  function formateaza(v){
+    if (typeof v === "string") return v;
+    if (v === undefined) return "undefined";
+    if (v === null) return "null";
+    try { return JSON.stringify(v); } catch(e){ return String(v); }
+  }
+
+  /* ---- Rulează cod pur JavaScript și prinde console.log ---- */
+  function ruleazaConsola(btn){
+    var block = btn.closest(".cod-rulabil");
+    var cod = block.querySelector("textarea").value;
+    var iesire = block.querySelector(".iesire");
+    var linii = [];
+    var fakeConsole = {
+      log:   function(){ linii.push(Array.prototype.map.call(arguments, formateaza).join(" ")); },
+      error: function(){ linii.push("⛔ " + Array.prototype.map.call(arguments, formateaza).join(" ")); },
+      warn:  function(){ linii.push("⚠️ " + Array.prototype.map.call(arguments, formateaza).join(" ")); }
+    };
+    iesire.classList.remove("eroare");
+    try {
+      var fn = new Function("console", "prompt", "alert", cod);
+      fn(fakeConsole, window.prompt, window.alert);
+      iesire.textContent = linii.length ? linii.join("\n") : "(nimic afișat — folosește console.log pentru a vedea ceva)";
+    } catch(err){
+      iesire.classList.add("eroare");
+      iesire.textContent = (linii.length ? linii.join("\n") + "\n" : "") + "⛔ Eroare: " + err.message;
+    }
+  }
+
+  /* ---- Rulează o pagină HTML completă într-un iframe ---- */
+  function ruleazaPagina(btn){
+    var block = btn.closest(".cod-rulabil");
+    var cod = block.querySelector("textarea").value;
+    var frame = block.querySelector("iframe");
+    var doc = '<!DOCTYPE html><html><head><meta charset="utf-8">'
+      + '<style>body{font-family:system-ui,Nunito,sans-serif;margin:16px;color:#15152B}'
+      + 'button{font:inherit;padding:8px 16px;border:2px solid #15152B;border-radius:10px;'
+      + 'background:#F7DF1E;cursor:pointer;font-weight:700}'
+      + 'input{font:inherit;padding:7px 10px;border:2px solid #15152B;border-radius:8px;width:90px}'
+      + 'p{line-height:1.5}</style></head><body>' + cod + '</body></html>';
+    frame.srcdoc = doc;
+  }
+
+  /* ---- Evidențiere link activ în cuprins la scroll ---- */
+  (function(){
+    var linkuri = document.querySelectorAll('nav.toc a');
+    var sectiuni = Array.prototype.map.call(linkuri, function(a){
+      return document.querySelector(a.getAttribute('href'));
+    });
+    if(!('IntersectionObserver' in window)) return;
+    var obs = new IntersectionObserver(function(intrari){
+      intrari.forEach(function(e){
+        if(e.isIntersecting){
+          linkuri.forEach(function(l){ l.classList.remove('activ'); });
+          var idx = sectiuni.indexOf(e.target);
+          if(idx > -1) linkuri[idx].classList.add('activ');
+        }
+      });
+    }, {rootMargin:"-30% 0px -60% 0px"});
+    sectiuni.forEach(function(s){ if(s) obs.observe(s); });
+  })();
+</script>
+</body>
+</html>
